@@ -1,3 +1,66 @@
+# LLM Reliability Lab
+
+A Python-based framework for evaluating the reliability of Retrieval-Augmented Generation (RAG) systems.
+
+The project investigates how different document retrieval strategies influence the quality and reliability of LLM-generated answers.
+
+It implements and compares four retrieval approaches:
+
+- **BM25** – traditional keyword-based retrieval.
+- **Dense Retrieval** – semantic search using sentence embeddings.
+- **Hybrid Retrieval** – combination of lexical and semantic search using Reciprocal Rank Fusion (RRF).
+- **Reranking** – refinement of retrieved results using a Cross-Encoder.
+
+The retrieved documents are then provided as context to a locally hosted Large Language Model (Qwen 2.5 3B via Ollama), which generates answers based on the available information.
+
+The objective is to build a reproducible evaluation pipeline and study the impact of retrieval strategies on answer quality, factual consistency and the ability to abstain when information is insufficient.
+
+## Implemented Features
+
+- PDF ingestion and text chunking.
+- Four retrieval strategies: BM25, Dense, Hybrid and Reranking.
+- Retrieval evaluation using Recall@k, MRR@k and nDCG@k.
+- Local answer generation using Ollama and Qwen 2.5 3B.
+- Benchmark containing 15 questions, including unanswerable questions.
+- Separate retrieval and generation stages to reduce peak memory consumption.
+- Incremental result saving and automatic resumption after interrupted generation.
+
+## Tech Stack
+
+| Component             | Technology                |
+|-----------------------|---------------------------|
+| Language              | Python                    |
+| Keyword Retrieval     | BM25                      |
+| Semantic Retrieval    | Sentence Transformers     |
+| Reranking             | Cross-Encoder             |
+| LLM Inference         | Ollama                    |
+| Language Model        | Qwen 2.5 3B               |
+| Evaluation            | Recall@k, MRR@k, nDCG@k   |
+| Data Format           | JSON                      |
+
+
+## Preliminary results
+
+Initial retrieval results on a 15-question benchmark. The evaluation of the generation stage is still in progress.
+
+![Recall@k comparison](data/images/recall_comparison.png)
+
+![MRR@k comparison](data/images/mrr_comparison.png)
+
+![nDCG@k comparison](data/images/ndcg_comparison.png)
+
+Apart from Dense retrieval, the other three methods perform comparably, with a slight lead for Reranking and BM25 on MRR@k and nDCG@k
+Hybrid retrieval shows strong Recall@k.
+No single method clearly outperforms the others on this benchmark.
+
+
+## Roadmap
+
+- Evaluate answer quality and factual consistency of the generation stage
+- Measure how the model handles unanswerable questions
+- Extend the benchmark beyond 15 questions
+
+
 ## Installation
 
 LLM Reliability Lab can be set up automatically on Linux or Ubuntu/WSL.
@@ -16,7 +79,7 @@ LLM Reliability Lab can be set up automatically on Linux or Ubuntu/WSL.
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Bifiduus/llm-reliability-lab.git
 cd llm-reliability-lab
 ```
 
@@ -74,3 +137,7 @@ The benchmark questions are version-controlled, while the PDF corpus, generated 
 The setup script reconstructs the document corpus and downloads the required models.
 
 Results can vary depending on model versions, hardware and generation settings.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
