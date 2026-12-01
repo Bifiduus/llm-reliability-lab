@@ -43,15 +43,13 @@ The objective is to build a reproducible evaluation pipeline and study the impac
 
 Initial retrieval results on a 15-question benchmark. The evaluation of the generation stage is still in progress.
 
-![Recall@k comparison](data/images/recall_comparison.png)
+<p align="center">
+  <img src="data/images/recall_comparison.png" alt="Recall@k comparison" width="32%">
+  <img src="data/images/mrr_comparison.png" alt="MRR@k comparison" width="32%">
+  <img src="data/images/ndcg_comparison.png" alt="nDCG@k comparison" width="32%">
+</p>
 
-![MRR@k comparison](data/images/mrr_comparison.png)
-
-![nDCG@k comparison](data/images/ndcg_comparison.png)
-
-Apart from Dense retrieval, the other three methods perform comparably, with a slight lead for Reranking and BM25 on MRR@k and nDCG@k
-Hybrid retrieval shows strong Recall@k.
-No single method clearly outperforms the others on this benchmark.
+Apart from Dense retrieval, the other three methods perform comparably, with a slight lead for Reranking and BM25 on MRR@k and nDCG@k. Hybrid retrieval shows strong Recall@k. No single method clearly outperforms the others on this benchmark.
 
 
 ## Roadmap
